@@ -1,0 +1,181 @@
+/* ========================================================
+   CONTENIDO PRINCIPAL
+======================================================== */
+
+.main{
+
+    margin-left:220px;
+
+    padding:35px;
+
+}
+
+/* ========================================================
+   TARJETAS DE ESTADÍSTICAS
+======================================================== */
+
+.estadisticas{
+
+    background:white;
+
+    padding:30px;
+
+    margin-bottom:30px;
+
+    border-radius:24px;
+
+    border:1px solid #edf1f7;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,.06);
+
+    transition:.25s;
+
+}
+
+.estadisticas:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 12px 30px rgba(0,0,0,.08);
+
+}
+
+/* ========================================================
+   TÍTULOS
+======================================================== */
+
+.main h2{
+
+    color:#24324A;
+
+    font-size:2rem;
+
+    font-weight:700;
+
+    padding-bottom:15px;
+
+    margin-bottom:25px;
+
+    border-bottom:2px solid #edf1f7;
+
+}
+
+.main h3{
+
+    color:#5e5ce6;
+
+    font-size:1.25rem;
+
+    font-weight:700;
+
+    margin-bottom:18px;
+
+}
+
+/* ========================================================
+   GRÁFICOS
+======================================================== */
+
+.grafico{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+    background:#fafbff;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    border:1px solid #edf1f7;
+
+}
+
+.grafico img{
+
+    max-width:100%;
+
+    border-radius:16px;
+
+    box-shadow:
+    0 6px 20px rgba(0,0,0,.05);
+
+}
+
+/* ========================================================
+   RESUMEN
+======================================================== */
+
+.resumen{
+
+    padding:25px;
+
+    background:linear-gradient(
+        135deg,
+        #eef2ff,
+        #f7f8ff
+    );
+
+    border-left:5px solid #5e5ce6;
+
+    border-radius:18px;
+
+    box-shadow:
+    0 4px 15px rgba(94,92,230,.08);
+
+}
+
+.resumen p{
+
+    margin:10px 0;
+
+    color:#4b5563;
+
+    font-size:.95rem;
+
+    line-height:1.6;
+
+}
+
+/* ========================================================
+   DATOS IMPORTANTES
+======================================================== */
+
+.resumen strong{
+
+    color:#24324A;
+
+    font-weight:700;
+
+}
+
+/* ========================================================
+   RESPONSIVE
+======================================================== */
+
+@media(max-width:768px){
+
+    .main{
+
+        margin-left:0;
+
+        padding:20px;
+
+    }
+
+    .estadisticas{
+
+        padding:20px;
+
+    }
+
+    .main h2{
+
+        font-size:1.6rem;
+
+    }
+
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar Contraseña</title>
+  <link rel="stylesheet" href="../style/contraseña.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="container-form">
+      <h2>Recuperar contraseña</h2>
+      <form id="form-recuperar" autocomplete="off">
+
+        <div class="input-group"> <input type="email" id="email" placeholder="Email" autocomplete="off" required>
+        </div>
+
+        <div class="input-group">
+          <input type="password" id="nuevaPassword" placeholder="Nueva contraseña" autocomplete="new-password">
+        </div>
+
+        <button type="submit" class="btn">Actualizar</button>
+         <p class="register-text">
+
+          <a href="../html/login.html">Volver al inicio</a>
+        </p>
+      </form>
+      <p id="mensaje-recuperar"></p>
+    </div>
+  </div>
+
+  <script src="../js/contraseña.js"></script>
+
+</body>
+</html>

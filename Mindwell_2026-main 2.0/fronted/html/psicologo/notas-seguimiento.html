@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindWell - Notas Clínicas</title>
+
+  <link rel="stylesheet" href="../../style/global.css">
+  <link rel="stylesheet" href="../../style/vistas-psicologo.css">
+</head>
+<body>
+
+  <nav class="sidebar">
+    <div class="logo">MindWell</div>
+    <ul class="nav-links">
+      <li><a href="agenda.html">Agenda</a></li>
+      <li><a href="pacientes.html" class="active">Pacientes</a></li>
+      <li><a href="../chats.html">Mensajes</a></li>
+      <li><a href="../Perfil.html">Mi Perfil</a></li>
+      <li><a href="../Configuracion.html">Configuración</a></li>
+    </ul>
+  </nav>
+
+  <main class="agenda-main">
+
+    <a href="perfil-paciente.html?id=1" class="volver-pacientes">← Volver al perfil</a>
+
+    <section class="expediente-top expediente-top-compacto">
+      <div>
+        <span>Expediente clínico</span>
+        <h1>Notas Clínicas y Seguimiento</h1>
+        <p>Registro terapéutico del paciente.</p>
+      </div>
+
+      <button class="btn-expediente-nuevo" id="abrirModalNota">+ Nueva nota</button>
+    </section>
+
+    <section class="expediente-layout">
+
+      <aside class="expediente-sidebar">
+        <div class="expediente-sidebar-head">
+          <h2>Historial</h2>
+          <span id="contadorNotas">3 notas</span>
+        </div>
+
+        <div id="listaNotas"></div>
+      </aside>
+
+      <section class="expediente-detail" id="detalleNota"></section>
+
+    </section>
+
+  </main>
+
+  <div class="modal-nota" id="modalNota">
+    <div class="modal-nota-contenido modal-nota-pro">
+      <div class="modal-nota-header">
+        <div>
+          <span>Nueva sesión clínica</span>
+          <h2>Registrar nota clínica</h2>
+        </div>
+        <button type="button" id="cerrarModalNota">×</button>
+      </div>
+
+      <form id="formNotaClinica">
+
+        <div class="form-grid-nota">
+          <div>
+            <label>Título de la nota</label>
+            <input type="text" id="notaTitulo" placeholder="Ej: Seguimiento emocional" required>
+          </div>
+
+          <div>
+            <label>Fecha</label>
+            <input type="date" id="notaFecha" required>
+          </div>
+
+          <div>
+            <label>Duración</label>
+            <input type="text" id="notaDuracion" placeholder="Ej: 45 min" required>
+          </div>
+
+          <div>
+            <label>Tipo de sesión</label>
+            <select id="notaTipo" required>
+              <option value="">Seleccionar</option>
+              <option>Individual</option>
+              <option>Seguimiento</option>
+              <option>Evaluación</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Estado emocional</label>
+            <select id="notaEstado" required>
+              <option value="">Seleccionar</option>
+              <option>Estable</option>
+              <option>Medio</option>
+              <option>Bajo</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Nivel emocional</label>
+            <input type="number" id="notaNivel" min="1" max="10" placeholder="1 - 10" required>
+          </div>
+        </div>
+
+        <label>Observaciones clínicas</label>
+        <textarea id="notaObservaciones" placeholder="Describe lo observado durante la sesión..." required></textarea>
+
+        <label>Intervenciones realizadas</label>
+        <textarea id="notaIntervenciones" placeholder="Técnicas, ejercicios o intervenciones aplicadas..." required></textarea>
+
+        <label>Plan de seguimiento</label>
+        <textarea id="notaPlan" placeholder="Objetivos, tareas y próxima revisión..." required></textarea>
+
+        <div class="modal-nota-botones">
+          <button type="button" id="cancelarNota">Cancelar</button>
+          <button type="submit">Guardar nota</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+   <script src="../../js/notas-seguimiento.js"></script>
+
+</body>
+</html>     

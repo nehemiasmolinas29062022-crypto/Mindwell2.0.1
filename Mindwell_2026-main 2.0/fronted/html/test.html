@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindWell - Registro rápido</title>
+    <link rel="stylesheet" href="/fronted/style/global.css">
+    <link rel="stylesheet" href="/fronted/style/Test.css">
+</head>
+<body>
+    
+    <aside class="sidebar">
+        <div class="logo">MindWell</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="agenda.html">Agenda</a></li>
+            <li><a href="Diario.html">Diario</a></li>
+            <li><a href="test.html" class="active">⚡ Test Diario</a></li>
+            <li><a href="Estadistica.html">📊 Estadísticas</a></li>
+            <li><a href="chats.html">Mensajes</a></li>
+            <li><a href="Perfil.html">Perfil</a></li>
+            <li><a href="Configuracion.html">Configuración</a></li>
+        </ul>
+       
+    </aside>
+    <main class="main">
+    <section class="quick-entry">
+        <h2>Test Diario ☁️</h2>
+        <p class="limite-nota">Responde las 5 preguntas del día para registrar tu estado.</p>
+
+        <form id="form-test-diario">
+            
+            <div id="preguntas-container"></div>
+
+            <div id="mensaje"></div>
+
+            <button type="submit" id="btn-guardar-test" style="margin-top: 20px; padding: 12px 25px; border-radius: 5px; background-color: var(--color-light-blue, #3498db); color: white; font-weight: 600; border: none; cursor: pointer;">
+                Guardar entrada
+            </button>
+        </form>
+    </section>
+</main>
+
+    <script src="../js/test.js"></script>
+</body>
+</html>

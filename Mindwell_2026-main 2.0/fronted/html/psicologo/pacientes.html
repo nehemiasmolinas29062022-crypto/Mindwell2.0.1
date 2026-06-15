@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindWell - Pacientes</title>
+
+  <link rel="stylesheet" href="../../style/global.css">
+  <link rel="stylesheet" href="../../style/vistas-psicologo.css">
+</head>
+<body>
+
+  <nav class="sidebar">
+    <div class="logo">MindWell</div>
+
+   <ul class="nav-links">
+  <li><a href="agenda.html">Agenda</a></li>
+  <li><a href="pacientes.html" class="active">Pacientes</a></li>
+  <li><a href="../chats.html">Mensajes</a></li>
+  <li><a href="../perfil.html">Mi Perfil</a></li>
+  <li><a href="../configuracion.html">Configuración</a></li>
+</ul>
+  </nav>
+
+  <main class="agenda-main">
+    <section class="ps-page-card">
+
+      <div class="pacientes-header">
+        <h1>Pacientes</h1>
+
+        <div class="pacientes-actions">
+      <div class="buscador-paciente">
+         <span>🔍</span>
+        <input type="text" id="buscarPaciente" placeholder="Buscar paciente...">
+       <button type="button" id="btnBuscarPaciente">Buscar</button>
+      </div>    
+           
+       
+
+          <select id="filtroPaciente">
+            <option value="todos">Todos los estados</option>
+            <option value="estable">Estable</option>
+            <option value="ansioso">Ansioso</option>
+            <option value="triste">Triste</option>
+          </select>
+
+        </div>
+      </div>
+
+      <div class="pacientes-tabla">
+        <div class="pacientes-row pacientes-head">
+          <span>Paciente</span>
+          <span>Edad</span>
+          <span>Última Cita</span>
+          <span>Proxima Cita</span>
+          <span>Estado emocional</span>
+          <span>Perfil</span>
+        </div>
+
+        <div id="listaPacientes"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="../../js/pacientes-psicologo.js?v=3"></script>
+
+</body>
+</html>

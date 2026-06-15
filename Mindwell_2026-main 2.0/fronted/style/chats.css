@@ -1,0 +1,418 @@
+/* =========================
+   VARIABLES DE COLOR
+========================= */
+:root{
+  --vr01:#1e2a5a;
+  --vr02:#2f3d7a;
+
+  --vr03:#6c63ff;
+  --vr04:#5a52e0;
+
+  --vr05:#8b8cfb;
+}
+
+
+
+
+
+
+
+/* =========================
+   LAYOUT GENERAL
+========================= */
+
+.chats-container{
+
+    display:flex;
+
+    gap:25px;
+
+    height:calc(100vh - 50px);
+
+    padding:20px;
+
+}
+
+/* =========================
+   PANEL IZQUIERDO
+========================= */
+
+.chat-list{
+
+    width:300px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.06);
+
+    overflow-y:auto;
+
+}
+
+.chat-list h2{
+
+    margin-bottom:20px;
+
+    color:#253858;
+
+    font-size:30px;
+
+}
+
+/* USUARIOS CHAT */
+
+.chat-user{
+
+    padding:15px;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    margin-bottom:12px;
+
+    transition:.25s;
+
+    border:1px solid #edf0f7;
+
+    font-weight:500;
+
+}
+
+.chat-user:hover{
+
+    background:#eef7fb;
+
+    transform:translateX(5px);
+
+}
+
+.chat-user.active{
+
+    background:linear-gradient(
+        135deg,
+        var(--vr05),
+        var(--vr04)
+    );
+
+    color:white;
+
+    font-weight:bold;
+
+}
+
+/* =========================
+   VENTANA CHAT
+========================= */
+
+.chat-window{
+
+    flex:1;
+
+    background:white;
+
+    border-radius:22px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.06);
+
+    padding:25px;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* HEADER */
+
+.chat-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+    padding-bottom:15px;
+
+    border-bottom:1px solid #edf0f7;
+
+}
+
+.header-buttons{
+
+    display:flex;
+
+    gap:10px;
+
+    align-items:center;
+
+}
+
+.chat-header h3{
+
+    font-size:30px;
+
+    color:#253858;
+
+}
+
+/* =========================
+   MENSAJES
+========================= */
+
+.chat-messages{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:20px;
+
+    background:#f6f8fc;
+
+    border-radius:18px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+/* MENSAJE BASE */
+
+.message{
+
+    padding:14px 18px;
+
+    max-width:65%;
+
+    border-radius:20px;
+
+    font-size:14px;
+
+    line-height:1.5;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.06);
+
+    animation:fadeMessage .25s ease;
+
+    word-break:break-word;
+
+}
+
+/* MENSAJES PACIENTE */
+
+.message.user{
+
+    align-self:flex-end;
+
+    background:linear-gradient(
+        135deg,
+        #7bcde2,
+        #62bfd7
+    );
+
+    color:white;
+
+    border-bottom-right-radius:5px;
+
+}
+
+/* MENSAJES PSICÓLOGO */
+
+.message.bot{
+
+    align-self:flex-start;
+
+    background:white;
+
+    color:#333;
+
+    border:1px solid #e8e8e8;
+
+    border-bottom-left-radius:5px;
+
+}
+
+/* HORAS */
+
+.message small{
+
+    display:block;
+
+    margin-top:6px;
+
+    opacity:.7;
+
+    font-size:11px;
+
+}
+
+/* =========================
+   INPUT CHAT
+========================= */
+
+.chat-input{
+
+    margin-top:18px;
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+.chat-input input{
+
+    flex:1;
+
+    padding:15px;
+
+    border-radius:14px;
+
+    border:1px solid #dfe5ee;
+
+    outline:none;
+
+    transition:.2s;
+
+    font-size:14px;
+
+}
+
+.chat-input input:focus{
+
+    border-color:#70bfd6;
+
+    box-shadow:0 0 0 4px rgba(112,191,214,.15);
+
+}
+
+/* =========================
+   BOTONES
+========================= */
+.btn-primary,
+.btn-danger,
+.btn-cita{
+
+    border:none;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    opacity .25s ease;
+
+}
+
+.btn-primary:hover,
+.btn-danger:hover,
+.btn-cita:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 6px 14px rgba(0,0,0,.18);
+
+}
+
+.btn-primary{
+
+    padding:14px 20px;
+
+    border-radius:14px;
+
+    background:linear-gradient(
+        135deg,
+        var(--vr04),
+        var(--vr05)
+    );
+
+    color:white;
+
+}
+
+.btn-danger{
+
+    padding:10px 16px;
+
+    border-radius:12px;
+
+    background:linear-gradient(
+        135deg,
+        var(--vr04),
+        var(--vr05)
+    );
+
+    color:white;
+
+}
+
+.btn-cita{
+
+    padding:10px 16px;
+
+    border-radius:12px;
+
+    background:linear-gradient(
+        135deg,
+        var(--vr03),
+        var(--vr05)
+    );
+
+    color:white;
+
+}
+
+
+
+
+/* =========================
+   MENSAJE VACÍO
+========================= */
+
+.empty-message{
+
+    text-align:center;
+
+    color:#8c95a6;
+
+    margin-top:20px;
+
+}
+
+/* =========================
+   ANIMACIÓN
+========================= */
+
+@keyframes fadeMessage{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(10px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}

@@ -1,0 +1,102 @@
+/* ========================================================
+   ESTILOS ESPECÍFICOS PARA LA PANTALLA DE ESTADÍSTICAS
+   ======================================================== */
+
+/* Contenedor de cada bloque analítico (Sección Semanal y Sección de Razones) */
+.estadisticas {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  
+  /* Disposición en paralelo: Gráfico a la izquierda, Resumen a la derecha */
+  display: flex;
+  flex-wrap: wrap; /* Permite adaptarse si la pantalla es muy pequeña */
+  gap: 30px;
+  align-items: flex-start;
+}
+
+/* Forzamos que el título ocupe todo el ancho de la sección */
+.estadisticas > h2 {
+  width: 100%;
+  color: var(--color-text-dark, #2c3e50);
+  border-bottom: 2px solid var(--color-border-light, #eaeded);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+}
+
+/* BLOQUE DEL GRÁFICO (Izquierda) */
+.estadisticas .grafico {
+  flex: 1 1 350px; /* Crece de forma flexible con un mínimo de 350px */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.estadisticas .grafico h3 {
+  color: #555;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+
+/* BLOQUE DEL RESUMEN TEXTUAL (Derecha - Fondo azul de tus capturas) */
+.estadisticas .resumen {
+  flex: 1 1 300px; /* Se ajusta dinámicamente al espacio restante */
+  background-color: #e8f4fd; /* Azul sutil de protección y enfoque */
+  padding: 25px;
+  border-radius: 8px;
+  border-left: 5px solid var(--color-light-blue, #3498db);
+  height: 100%; /* Mantiene simetría de altura con el gráfico */
+}
+
+.estadisticas .resumen h3 {
+  color: var(--color-light-blue, #2980b9);
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+/* Estilos de las líneas internas de datos */
+.estadisticas .resumen p {
+  margin: 12px 0;
+  font-size: 1rem;
+  color: #333;
+  display: flex;
+  justify-content: space-between; /* Alinea los datos limpios a los extremos */
+  border-bottom: 1px dashed rgba(52, 152, 219, 0.2);
+  padding-bottom: 6px;
+}
+
+.estadisticas .resumen p strong {
+  color: #555;
+}
+
+.estadisticas .resumen span {
+  font-weight: 600;
+  color: #111;
+}
+
+/* Párrafo especial para el mensaje explicativo flotante */
+#mensaje-analisis {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #556b2f;
+  line-height: 1.4;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Ajustes responsivos para pantallas medianas o laptops */
+@media (max-width: 850px) {
+  .estadisticas {
+    flex-direction: column; /* Apila el gráfico arriba y el resumen abajo */
+  }
+  .estadisticas .grafico, 
+  .estadisticas .resumen {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+}

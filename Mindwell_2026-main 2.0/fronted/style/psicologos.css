@@ -1,0 +1,74 @@
+.psychologist-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    margin-top:20px;
+
+}
+
+.psychologist-card{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    background:white;
+
+    border:1px solid #ddd;
+
+    box-shadow:
+    0 3px 10px
+    rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.psychologist-card:hover{
+
+    transform:
+    translateY(-3px);
+
+}
+
+.psychologist-card img{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+}
+
+.psychologist-details{
+
+    flex:1;
+
+}
+
+.chat-btn{
+
+    margin-top:8px;
+
+    padding:8px 12px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+}

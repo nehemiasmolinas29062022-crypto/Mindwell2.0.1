@@ -1,0 +1,489 @@
+/* =========================
+    LAYOUT PRINCIPAL
+========================= */
+.three-column-layout {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  max-width: 1300px;
+  margin-top: 20px;
+}
+
+/* =========================
+    COLUMNAS
+========================= */
+.col-calendar,
+.col-status,
+.col-psychologists {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  height: fit-content;
+}
+
+.col-calendar {
+  width: 300px;
+  flex-shrink: 0;
+}
+
+.col-status {
+  width: 300px;
+  flex-shrink: 0;
+}
+
+.col-psychologists {
+  flex-grow: 1;
+  min-width: 450px;
+}
+
+/* =========================
+    TITULOS (IMPORTANTE)
+========================= */
+.three-column-layout h2 {
+  color: var(--color-text-dark);
+  font-size: 1.8em;
+  margin-bottom: 20px;
+}
+
+/* =========================
+    CALENDARIO NAV
+========================= */
+.calendar-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  font-weight: 600;
+  border: 1px solid var(--color-border-light);
+  border-radius: 4px;
+  padding: 5px;
+}
+
+.calendar-nav button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1em;
+}
+
+/* =========================
+    CALENDARIO GRID
+========================= */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+}
+
+.calendar-grid div {
+  padding: 8px 5px;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.calendar-grid .day-name {
+  font-weight: bold;
+  cursor: default;
+}
+
+.calendar-grid .day-number:hover {
+  background-color: #eee;
+}
+
+/* día seleccionado */
+.calendar-grid .selected-day,
+.calendar-day.selected {
+  border: 2px solid var(--color-light-blue);
+  box-shadow: 0 0 5px rgba(52,152,219,0.5);
+}
+
+/* colores base */
+.red { background-color: var(--color-canceled); color: white; }
+.green { background-color: var(--color-completed); color: white; }
+.yellow { background-color: var(--color-pending); }
+
+/* =========================
+    CITAS
+========================= */
+.appointment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.appointment-item {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-border-light);
+  border-radius: 6px;
+  padding: 10px;
+  background: white;
+}
+
+.status-completed, .card-status-confirmada, .card-status-completada { border-left: 5px solid var(--color-completed); }
+.status-pending, .card-status-pendiente { border-left: 5px solid var(--color-pending); }
+.status-canceled, .card-status-cancelada { border-left: 5px solid var(--color-canceled); }
+
+.appointment-info {
+  padding-left: 10px;
+  width: 100%;
+}
+
+.time {
+  font-weight: bold;
+}
+
+.doctor {
+  font-size: 0.9em;
+  color: #666;
+}
+
+/* Acciones de confirmación de citas simuladas */
+.appointment-actions {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.sim-alert {
+  color: #7f8c8d;
+  margin-bottom: 8px;
+}
+.btn-confirm {
+  background-color: var(--color-completed, #2ecc71);
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-right: 5px;
+}
+.btn-cancel {
+  background-color: var(--color-canceled, #e74c3c);
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* =========================
+    BUSCADOR
+========================= */
+.search-psychologist {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.search-psychologist input {
+  width: 100%;
+  padding: 10px 15px;
+  padding-left: 35px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border-light);
+}
+
+.search-psychologist::before {
+  content: "🔍";
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* =========================
+    TARJETAS PSICÓLOGO
+========================= */
+.psychologist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.psychologist-card {
+  display: flex;
+  align-items: flex-start;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  gap: 15px;
+  transition: 0.2s;
+  background: white;
+}
+
+.psychologist-card:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.psychologist-card img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 3px solid var(--color-light-blue);
+}
+
+.psychologist-details {
+  flex: 1;
+}
+
+.psychologist-details h4 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+/* botón */
+.chat-btn {
+  background-color: #2ecc71;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 5px;
+}
+
+.chat-btn:hover {
+  background-color: #27ae60;
+}
+
+.day, .calendar-day {
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.day:hover, .calendar-day:hover {
+  background: #eee;
+}
+
+.has-appointment {
+  font-weight: bold;
+}
+
+.empty-message {
+  color: #7f8c8d;
+  font-style: italic;
+  font-size: 0.95em;
+}
+
+/* ==================================================
+   NUEVAS CLASES: DINÁMICA DE COLORES POR ESTADO DE CITA
+=================================================== */
+
+/* 1. Colores en las celdas del Calendario Principal (JS lee: status-xxx) */
+.calendar-day.status-pendiente {
+  background-color: var(--color-pending, #f1c40f) !important;
+  color: #333 !important;
+}
+
+.calendar-day.status-confirmada,
+.calendar-day.status-completada {
+  background-color: var(--color-completed, #2ecc71) !important;
+  color: white !important;
+}
+
+.calendar-day.status-cancelada {
+  background-color: var(--color-canceled, #e74c3c) !important;
+  color: white !important;
+}
+
+/* 2. Colores para los Badges de texto (JS lee: badge-xxx) */
+.badge-pendiente {
+  background-color: var(--color-pending, #f1c40f);
+  color: #333;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.badge-confirmada,
+.badge-completada {
+  background-color: var(--color-completed, #2ecc71);
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.badge-cancelada {
+  background-color: var(--color-canceled, #e74c3c);
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.estado-pendiente { color: var(--color-pending); }
+.estado-completada { color: var(--color-completed); }
+.estado-cancelada { color: var(--color-canceled); }
+
+/* ESTADO DE CITA - DISEÑO MEJORADO */
+
+.cita-empty-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+    color: #4b5563;
+}
+
+.cita-empty-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.cita-empty-card h3 {
+    color: #1f2937;
+    margin-bottom: 8px;
+}
+
+.cita-estado-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.07);
+    border-left: 6px solid #d1d5db;
+}
+
+.card-status-pendiente {
+    border-left-color: #f59e0b;
+}
+
+.card-status-confirmada {
+    border-left-color: #22c55e;
+}
+
+.card-status-cancelada {
+    border-left-color: #ef4444;
+}
+
+.cita-estado-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.cita-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cita-estado-header h3 {
+    font-size: 18px;
+    color: #1f2937;
+    margin: 5px 0;
+}
+
+.cita-estado-header p {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.cita-badge {
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.badge-pendiente {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-confirmada {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.badge-cancelada {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.cita-estado-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cita-info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f9fafb;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.cita-info-item span {
+    font-size: 18px;
+}
+
+.cita-info-item small {
+    display: block;
+    font-size: 11px;
+    color: #6b7280;
+    margin-bottom: 2px;
+}
+
+.cita-info-item strong {
+    font-size: 13px;
+    color: #1f2937;
+}
+
+.cita-acciones {
+    margin-top: 16px;
+    padding: 14px;
+    background: #f8fafc;
+    border-radius: 14px;
+}
+
+.cita-acciones p {
+    font-size: 13px;
+    color: #4b5563;
+    margin-bottom: 12px;
+}
+
+.cita-botones {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-confirm,
+.btn-cancel {
+    flex: 1;
+    border: none;
+    padding: 11px 12px;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.btn-confirm {
+    background: #22c55e;
+    color: white;
+}
+
+.btn-cancel {
+    background: #ef4444;
+    color: white;
+}

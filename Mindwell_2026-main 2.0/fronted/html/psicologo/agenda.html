@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindWell - Agenda Psicólogo</title>
+
+  <link rel="stylesheet" href="../../style/global.css">
+  <link rel="stylesheet" href="../../style/vistas-psicologo.css">
+</head>
+<body>
+
+  <nav class="sidebar">
+    <div class="logo">MindWell</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a class="active" href="agenda.html">Agenda</a></li>
+      <li><a href="Diario.html">Diario</a></li>
+      <li><a href="chats.html">Mensajes</a></li>
+      <li><a href="Perfil.html">Perfil</a></li>
+      <li><a href="Configuracion.html">Configuración</a></li>
+    </ul>
+  </nav>
+
+  <main class="agenda-main">
+
+    <section class="agenda-header">
+      <div>
+        <h1>Agenda del Psicólogo</h1>
+        <p>Agenda citas para tus pacientes y revisa el estado de cada solicitud.</p>
+      </div>
+    </section>
+
+    <section class="agenda-card">
+
+      <div class="agenda-top">
+        <button id="prevGrande">‹</button>
+        <h2 id="tituloGrande">Calendario</h2>
+        <button id="nextGrande">›</button>
+      </div>
+
+      <div class="agenda-body">
+
+        <div class="agenda-calendar-wrapper">
+          <div class="agenda-calendar" id="calendarioGrande"></div>
+        </div>
+
+        <aside class="agenda-side">
+
+          <div class="mini-calendar">
+            <div class="mini-calendar-header">
+              <button id="prevMes">‹</button>
+              <h3 id="miniMesAnio"></h3>
+              <button id="nextMes">›</button>
+            </div>
+
+            <div class="mini-days mini-head">
+              <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+            </div>
+
+            <div class="mini-days" id="miniDias"></div>
+          </div>
+
+          <div class="agenda-filtros">
+            <h3>Estado de citas</h3>
+
+            <select id="filtroEstado">
+              <option value="todos">Todas las citas</option>
+              <option value="pendiente">Pendientes</option>
+              <option value="confirmada">Confirmadas</option>
+              <option value="cancelada">Canceladas</option>
+            </select>
+
+            <div class="leyenda">
+              <p><span class="dot amarillo"></span> Pendiente</p>
+              <p><span class="dot verde"></span> Confirmada</p>
+              <p><span class="dot rojo"></span> Cancelada</p>
+            </div>
+          </div>
+
+          <div class="agenda-pendientes">
+             <h3>Próximas citas</h3>
+            <div id="listaCitasPendientes" class="lista-pendientes">
+             <p class="pendiente-vacio">No hay citas pendientes.</p>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <div class="modal-cita" id="modalCita">
+    <div class="modal-contenido">
+      <h2>Agendar nueva cita</h2>
+
+      <form id="formCita">
+        <label>Fecha seleccionada</label>
+        <input type="text" id="fechaTexto" readonly>
+
+       <label>Nombre del psicólogo</label>
+       <input type="text" id="nombrePsicologo" placeholder="Ej: Dr. Eliel Jarquin">
+
+       <label>Especialidad</label>
+       <input type="text" id="especialidadPsicologo" placeholder="Ej: Ansiedad y manejo emocional">
+         
+       <label>Nombre del paciente</label>
+       <input type="text" id="nombrePaciente" placeholder="Ej: María López" required>
+
+        <label>Hora de la cita</label>
+        <input type="time" id="horaCita" required>
+
+        <label>Motivo o tipo de sesión</label>
+        <input type="text" id="tipoSesion" placeholder="Ej: Seguimiento emocional" required>
+
+        <div class="modal-info">
+          Esta cita será enviada al paciente como <strong>Pendiente</strong>.
+          El paciente podrá confirmarla o cancelarla desde Inicio.
+        </div>
+
+        <div class="modal-botones">
+          <button type="button" id="cerrarModal">Cancelar</button>
+          <button type="submit">Agendar cita</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../../js/agenda.js"></script>
+</body>
+</html>

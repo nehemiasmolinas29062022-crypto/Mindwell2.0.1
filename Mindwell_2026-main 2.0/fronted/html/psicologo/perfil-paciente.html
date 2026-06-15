@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindWell - Perfil del Paciente</title>
+
+  <link rel="stylesheet" href="../../style/global.css">
+  <link rel="stylesheet" href="../../style/vistas-psicologo.css">
+</head>
+<body>
+
+  <nav class="sidebar">
+    <div class="logo">MindWell</div>
+
+    <ul class="nav-links">
+      <li><a href="agenda.html">Agenda</a></li>
+      <li><a href="pacientes.html" class="active">Pacientes</a></li>
+      <li><a href="../chats.html">Mensajes</a></li>
+      <li><a href="../Perfil.html">Mi Perfil</a></li>
+      <li><a href="../Configuracion.html">Configuración</a></li>
+    </ul>
+  </nav>
+
+  <main class="agenda-main">
+
+    <a href="pacientes.html" class="volver-pacientes">← Volver a pacientes</a>
+
+    <section class="perfil-ref-layout">
+
+      <aside class="perfil-ref-card paciente-card-principal">
+        <div class="perfil-ref-avatar">ML</div>
+
+        <h1>María López</h1>
+        <p>28 años</p>
+        <p>maria@email.com</p>
+        <p>Tel: 8888-0000</p>
+
+        <div class="perfil-ref-info">
+          <div class="info-general-top">
+            <h3>Información general</h3>
+            <button class="btn-info-toggle" id="btnInfoToggle">⋮</button>
+          </div>
+
+          <div>
+            <span>Motivo de consulta</span>
+            <strong>Ansiedad académica</strong>
+          </div>
+
+          <div>
+            <span>Estado actual</span>
+            <strong class="texto-verde" id="perfilEstadoActual">Estable</strong>
+          </div>
+
+          <div class="info-general-extra" id="infoGeneralExtra">
+            <div><span>Edad</span><strong>28 años</strong></div>
+            <div><span>Sexo</span><strong>Femenino</strong></div>
+            <div><span>Teléfono</span><strong>8888-0000</strong></div>
+            <div><span>Ingreso</span><strong>05/06/2026</strong></div>
+            <div><span>Sesiones realizadas</span><strong>6 sesiones</strong></div>
+            <div><span>Próxima cita</span><strong>20/08/2026</strong></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="perfil-ref-main">
+
+        <div class="perfil-tabs">
+          <a class="active" href="#">Resumen</a>
+          <a href="notas-seguimiento.html?id=1">Notas clínicas y seguimiento</a>
+          <a href="#">Sesiones</a>
+          <a href="../chats.html">Chat</a>
+        </div>
+
+        <div class="perfil-ref-grid">
+
+          <article class="perfil-ref-panel resumen-paciente resumen-profesional">
+            <div class="resumen-top">
+              <div>
+                <h2>Resumen del paciente</h2>
+                <p>Seguimiento emocional activo</p>
+              </div>
+              <span class="resumen-estado" id="perfilResumenEstado">Estable</span>
+            </div>
+
+            <p class="resumen-texto" id="perfilResumenTexto">
+              La paciente presenta avances positivos en el reconocimiento y regulación de sus emociones.
+            </p>
+
+            <div class="resumen-indicadores">
+              <div>
+                <small>Adherencia</small>
+                <strong id="perfilAdherencia">Alta</strong>
+              </div>
+
+              <div>
+                <small>Riesgo actual</small>
+                <strong id="perfilRiesgo">Bajo</strong>
+              </div>
+
+              <div>
+                <small>Proceso</small>
+                <strong id="perfilProceso">En seguimiento</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="perfil-ref-panel proxima-sesion">
+            <h2>Próxima sesión</h2>
+
+            <div class="proxima-icono">📅</div>
+
+            <strong>20 de agosto, 2026</strong>
+            <span>09:00 AM</span>
+
+            <small class="badge-ref pendiente">Pendiente</small>
+          </article>
+
+          <article class="perfil-ref-panel evolucion-panel">
+            <div class="perfil-panel-header">
+              <h2>Evolución emocional</h2>
+              <span>Últimas 8 semanas</span>
+            </div>
+
+            <div class="grafica-emocional-contenedor">
+              <div class="grafica-eje-y">
+                <span>🌟 Mejoría</span>
+                <span>😊 Estable</span>
+                <span>😐 Medio</span>
+                <span>😟 Bajo</span>
+              </div>
+
+              <div class="grafica-area">
+                <div class="line-bg"></div>
+
+                <svg viewBox="0 0 560 180" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="lineGradient" x1="0" x2="1" y1="0" y2="0">
+                      <stop offset="0%" stop-color="#8b5cf6"/>
+                      <stop offset="100%" stop-color="#6c63ff"/>
+                    </linearGradient>
+                  </defs>
+
+                  <polyline
+                    id="perfilGraficaLinea"
+                    points="20,135 90,120 160,125 230,95 300,100 370,75 440,60 520,42"
+                    fill="none"
+                    stroke="url(#lineGradient)"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+
+                  <g id="perfilGraficaPuntos"></g>
+                </svg>
+
+                <div class="chart-labels">
+                  <span>Sem 1</span>
+                  <span>Sem 2</span>
+                  <span>Sem 3</span>
+                  <span>Sem 4</span>
+                  <span>Sem 5</span>
+                  <span>Sem 6</span>
+                  <span>Sem 7</span>
+                  <span>Sem 8</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <a href="notas-seguimiento.html?id=1" class="perfil-ref-panel notas-ref-card">
+            <div>
+              <span class="notas-ref-label">Notas clínicas</span>
+              <h2>Seguimiento terapéutico</h2>
+              <p>Observaciones, intervenciones y plan de trabajo del paciente.</p>
+              <small>Última nota: <strong id="perfilUltimaNota">Sin fecha</strong></small>
+            </div>
+
+            <strong>Ver detalles →</strong>
+          </a>
+
+        </div>
+
+      </section>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/perfil-paciente.js"></script>
+</body>
+</html>

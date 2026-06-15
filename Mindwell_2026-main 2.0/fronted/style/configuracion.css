@@ -1,0 +1,371 @@
+/* =========================
+   CONTENEDOR PRINCIPAL
+========================= */
+
+.main{
+
+    margin-left:220px;
+
+    padding:35px;
+
+}
+
+/* =========================
+   PANEL GENERAL
+========================= */
+
+.settings{
+
+    background:white;
+
+    border-radius:28px;
+
+    box-shadow:
+    0 10px 35px rgba(0,0,0,.08);
+
+    max-width:1150px;
+
+    overflow:hidden;
+
+}
+
+/* =========================
+   WRAPPER
+========================= */
+
+.config-wrapper{
+
+    display:flex;
+
+    min-height:650px;
+
+}
+
+/* =========================
+   SIDEBAR INTERNO
+========================= */
+
+.config-sidebar{
+
+    width:280px;
+
+    background:linear-gradient(
+        180deg,
+        #f7f8ff,
+        #eef2ff
+    );
+
+    border-right:1px solid #dde4f2;
+
+    padding:25px 0;
+
+}
+
+.config-sidebar h3{
+
+    color:#23366d;
+
+    font-size:2rem;
+
+    padding:0 25px 20px;
+
+    border-bottom:1px solid #dce4f2;
+
+    margin-bottom:15px;
+
+}
+
+/* =========================
+   OPCIONES
+========================= */
+
+.config-option{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:16px 25px;
+
+    color:#56627a;
+
+    font-size:15px;
+
+    transition:.25s;
+
+    border-left:4px solid transparent;
+
+}
+
+.config-option:hover{
+
+    background:#e8edff;
+
+    color:#23366d;
+
+    transform:translateX(5px);
+
+}
+
+.config-option.active{
+
+    background:linear-gradient(
+        90deg,
+        rgba(108,99,255,.18),
+        rgba(108,99,255,.05)
+    );
+
+    color:#23366d;
+
+    border-left:4px solid #6C63FF;
+
+    font-weight:bold;
+
+}
+
+/* =========================
+   PANEL DERECHO
+========================= */
+
+.config-content{
+
+    flex:1;
+
+    padding:45px;
+
+    background:#fafbfd;
+
+}
+
+/* =========================
+   VISTAS
+========================= */
+
+.config-view{
+
+    display:none;
+
+}
+
+.config-view.active{
+
+    display:block;
+
+}
+
+/* =========================
+   TITULOS
+========================= */
+
+.config-view h3{
+
+    font-size:42px;
+
+    color:#24324A;
+
+    margin-bottom:30px;
+
+    padding-bottom:12px;
+
+    border-bottom:2px solid #edf1f7;
+
+}
+
+/* =========================
+   LABELS
+========================= */
+
+.config-view label{
+
+    display:block;
+
+    margin-top:20px;
+
+    margin-bottom:10px;
+
+    font-weight:600;
+
+    color:#334155;
+
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.config-view input,
+.config-view select{
+
+    width:100%;
+
+    max-width:460px;
+
+    padding:15px;
+
+    border-radius:14px;
+
+    border:1px solid #dce3ef;
+
+    background:white;
+
+    font-size:14px;
+
+    transition:.25s;
+
+}
+
+.config-view input:focus,
+.config-view select:focus{
+
+    outline:none;
+
+    border-color:#6C63FF;
+
+    box-shadow:
+    0 0 0 5px rgba(108,99,255,.12);
+
+}
+
+/* =========================
+   CHECKBOX
+========================= */
+
+.config-view input[type="checkbox"]{
+
+    width:auto;
+
+    margin-right:10px;
+
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+.config-view button{
+
+    margin-top:25px;
+
+    border:none;
+
+    padding:14px 20px;
+
+    border-radius:14px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:
+    transform .25s,
+    box-shadow .25s;
+
+}
+
+.config-view button:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 6px 18px rgba(0,0,0,.12);
+
+}
+
+/* BOTÓN PRINCIPAL */
+
+.config-view button:first-of-type{
+
+    background:linear-gradient(
+        135deg,
+        #6C63FF,
+        #5146e6
+    );
+
+    color:white;
+
+}
+
+/* BOTÓN SECUNDARIO */
+
+.config-view button:last-of-type{
+
+    background:#eef1f6;
+
+    color:#24324A;
+
+}
+
+/* BOTÓN PELIGRO */
+
+.config-view button[style*="red"]{
+
+    background:linear-gradient(
+        135deg,
+        #ff4d4d,
+        #d32f2f
+    ) !important;
+
+    color:white;
+
+}
+
+/* =========================
+   TARJETAS OPCIONALES
+========================= */
+
+.setting-card{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:18px;
+
+    box-shadow:
+    0 4px 12px rgba(0,0,0,.05);
+
+    margin-top:20px;
+
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+    .config-wrapper{
+
+        flex-direction:column;
+
+    }
+
+    .config-sidebar{
+
+        width:100%;
+
+    }
+
+    .main{
+
+        margin-left:0;
+
+        padding:15px;
+
+    }
+
+    .config-content{
+
+        padding:25px;
+
+    }
+
+    .config-view h3{
+
+        font-size:30px;
+
+    }
+
+}

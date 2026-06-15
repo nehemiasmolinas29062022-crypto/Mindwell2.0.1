@@ -1,0 +1,162 @@
+:root {
+  --primary: #1dc2cd;
+  --dark:#000000;
+  --light: #ffffff;
+  --gray: #e5e5e5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+
+body {
+  background-color: #F0F4F3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: var(--light);
+}
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+.container-form {
+  background-color: var(--light);
+  color: var(--dark);
+  padding: 40px 50px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  width: 360px;
+  text-align: center;
+}
+.container-form h2 {
+  font-size: 25px;
+  margin-bottom: 20px;
+  color: black;
+}
+.input-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-bottom: 2px solid var(--gray);
+  font-size: 16px;
+  outline: none;
+  background: transparent;
+  color: var(--dark);
+}
+.input-group label {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  color: #777;
+  font-size: 16px;
+  transition: 0.3s ease all;
+  pointer-events: none;
+}
+.input-group input:focus ~ label,
+.input-group input:valid ~ label {
+  top: -10px;
+  font-size: 12px;
+  color: var(--primary);
+}
+.btn {
+  width: 100%;
+  background-color: #233475;
+  color: white;
+  font-size: 15px;
+  border: none;
+  padding: 12px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+.btn:hover {
+  background-color: #e6910d;
+}
+
+.links {
+  text-align: right;
+  margin-bottom: 20px;
+}
+.links a {
+  color: black;
+  text-decoration: none;
+  font-size: 14px;
+}
+.links a:hover {
+  text-decoration: underline;
+}
+.register-text {
+  margin-top: 15px;
+  font-size: 14px;
+}
+.register-text a {
+  color: black;
+  text-decoration: none;
+  font-weight: 100;
+}
+.register-text a:hover {
+  text-decoration: underline;
+}
+
+/* === Loader (pantalla de carga) === */
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-size: 18px;
+  z-index: 1000;
+  transition: opacity 0.5s ease;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid #fff;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+/* === Logo === */
+.logo {
+  width: 100px;
+  margin-bottom: 15px;
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+

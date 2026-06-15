@@ -1,0 +1,493 @@
+/* =========================
+   RESET GLOBAL
+========================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* =========================
+   VARIABLES GLOBALES
+   🎨 ESTILO MODERNO MINDWELL
+========================= */
+:root{
+
+  /* ===== COLORES PRINCIPALES ===== */
+  --color-sidebar-start:#1e2a5a;
+  --color-sidebar-end:#2f3d7a;
+
+  --color-primary:#6c63ff;
+  --color-primary-hover:#5a52e0;
+
+  --color-secondary:#8b8cfb;
+
+  --color-background:#f5f7fb;
+  --color-background-soft:#eef2ff;
+
+  --color-card:#ffffff;
+
+  --color-text-dark:#2d3748;
+  --color-text-medium:#4a5568;
+  --color-text-light:#ffffff;
+
+  --color-border:#e2e8f0;
+
+  /* ===== ESTADOS ===== */
+  --color-success:#22c55e;
+  --color-warning:#facc15;
+  --color-danger:#ef4444;
+  --color-info:#38bdf8;
+
+  /* ===== SOMBRAS ===== */
+  --shadow-sm:0 2px 8px rgba(0,0,0,0.04);
+
+  --shadow-md:0 6px 18px rgba(0,0,0,0.06);
+
+  --shadow-lg:0 10px 30px rgba(0,0,0,0.08);
+
+  /* ===== BORDES ===== */
+  --radius-sm:10px;
+  --radius-md:16px;
+  --radius-lg:24px;
+
+  /* ===== TRANSICIONES ===== */
+  --transition-fast:0.2s ease;
+  --transition-normal:0.3s ease;
+
+  /* ===== TAMAÑOS ===== */
+  --sidebar-width:260px;
+  --sidebar-mobile:85px;
+
+  --topbar-height:80px;
+
+  /* ===== ESPACIADOS ===== */
+  --spacing-xs:8px;
+  --spacing-sm:12px;
+  --spacing-md:20px;
+  --spacing-lg:30px;
+  --spacing-xl:40px;
+}
+
+/* =========================
+   BODY GLOBAL
+========================= */
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(
+    135deg,
+    var(--color-background),
+    var(--color-background-soft)
+  );
+
+  color:var(--color-text-dark);
+
+  min-height:100vh;
+}
+
+/* =========================
+   LINKS
+========================= */
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+a:visited{
+  color:inherit;
+}
+
+/* =========================
+   LAYOUT GENERAL
+========================= */
+.container{
+  display:flex;
+  min-height:100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar{
+  position:fixed;
+  top:0;
+  left:0;
+
+  width:var(--sidebar-width);
+  height:100vh;
+
+  background:linear-gradient(
+    180deg,
+    var(--color-sidebar-start),
+    var(--color-sidebar-end)
+  );
+
+  color:var(--color-text-light);
+
+  padding:25px 15px;
+
+  box-shadow:var(--shadow-lg);
+
+  z-index:100;
+
+  overflow-y:auto;
+
+  transition:var(--transition-normal);
+}
+
+/* =========================
+   LOGO
+========================= */
+.sidebar .logo{
+  font-size:1.8rem;
+  font-weight:700;
+
+  text-align:center;
+
+  margin-bottom:40px;
+
+  letter-spacing:1px;
+}
+
+/* =========================
+   NAV LINKS
+========================= */
+.sidebar .nav-links,
+.sidebar .secondary-links{
+  list-style:none;
+}
+
+/* =========================
+   MENU ITEMS
+========================= */
+.sidebar .nav-links a,
+.sidebar .secondary-links a{
+
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  padding:14px 18px;
+
+  margin-bottom:10px;
+
+  border-radius:var(--radius-md);
+
+  color:var(--color-text-light);
+
+  transition:var(--transition-normal);
+
+  font-size:0.98rem;
+  font-weight:500;
+}
+
+/* =========================
+   HOVER MENU
+========================= */
+.sidebar .nav-links a:hover,
+.sidebar .secondary-links a:hover{
+
+  background:rgba(255,255,255,0.12);
+
+  transform:translateX(5px);
+}
+
+/* =========================
+   LINK ACTIVO
+========================= */
+.sidebar .nav-links a.active,
+.sidebar .secondary-links a.active{
+
+  background:var(--color-primary);
+
+  box-shadow:var(--shadow-sm);
+
+  font-weight:600;
+}
+
+/* =========================
+   TÍTULOS SUBMENÚ
+========================= */
+.sidebar h2{
+
+  font-size:0.9rem;
+
+  color:#cbd5e1;
+
+  margin:25px 15px 10px;
+
+  text-transform:uppercase;
+
+  letter-spacing:1px;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+.main,
+.main-content{
+
+  margin-left:var(--sidebar-width);
+
+  width:calc(100% - var(--sidebar-width));
+
+  padding:35px;
+
+  transition:var(--transition-normal);
+}
+
+/* =========================
+   TOPBAR
+========================= */
+.topbar{
+
+  height:var(--topbar-height);
+
+  background:rgba(255,255,255,0.7);
+
+  backdrop-filter:blur(10px);
+
+  border-radius:var(--radius-lg);
+
+  padding:0 25px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  box-shadow:var(--shadow-sm);
+
+  margin-bottom:30px;
+}
+
+/* =========================
+   TARJETAS GLOBALES
+========================= */
+.card{
+
+  background:var(--color-card);
+
+  border-radius:var(--radius-lg);
+
+  padding:25px;
+
+  box-shadow:var(--shadow-md);
+
+  transition:var(--transition-normal);
+
+  border:1px solid rgba(255,255,255,0.5);
+}
+
+/* HOVER */
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow-lg);
+}
+
+/* =========================
+   BOTONES GLOBALES
+========================= */
+button{
+
+  border:none;
+
+  border-radius:var(--radius-md);
+
+  padding:12px 20px;
+
+  font-family:inherit;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:var(--transition-normal);
+}
+
+/* BOTÓN PRIMARIO */
+.btn-primary{
+
+  background:var(--color-primary);
+
+  color:white;
+}
+
+.btn-primary:hover{
+  background:var(--color-primary-hover);
+}
+
+/* =========================
+   INPUTS
+========================= */
+input,
+textarea,
+select{
+
+  width:100%;
+
+  padding:14px 16px;
+
+  border-radius:var(--radius-md);
+
+  border:1px solid var(--color-border);
+
+  background:white;
+
+  font-family:inherit;
+
+  outline:none;
+
+  transition:var(--transition-fast);
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+  border-color:var(--color-primary);
+
+  box-shadow:0 0 0 4px rgba(108,99,255,0.15);
+}
+
+/* =========================
+   TITULOS
+========================= */
+h1{
+  font-size:2rem;
+  margin-bottom:10px;
+}
+
+h2{
+  font-size:1.5rem;
+}
+
+h3{
+  font-size:1.2rem;
+}
+
+/* =========================
+   TABLAS MODERNAS
+========================= */
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th{
+  text-align:left;
+  padding:15px;
+  color:var(--color-text-medium);
+  font-weight:600;
+}
+
+td{
+  padding:15px;
+  border-top:1px solid var(--color-border);
+}
+
+/* =========================
+   SCROLLBAR MODERNO
+========================= */
+::-webkit-scrollbar{
+  width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:var(--color-primary);
+  border-radius:20px;
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+@media(max-width:992px){
+
+  .sidebar{
+    width:var(--sidebar-mobile);
+    padding:20px 10px;
+  }
+
+  .sidebar .logo{
+    font-size:1.1rem;
+  }
+
+  .sidebar .nav-links a span,
+  .sidebar .secondary-links a span,
+  .sidebar h2{
+    display:none;
+  }
+
+  .main,
+  .main-content{
+
+    margin-left:var(--sidebar-mobile);
+
+    width:calc(100% - var(--sidebar-mobile));
+
+    padding:25px;
+  }
+}
+
+/* =========================
+   RESPONSIVE MÓVIL
+========================= */
+@media(max-width:768px){
+
+  .sidebar{
+
+    width:70px;
+  }
+
+  .main,
+  .main-content{
+
+    margin-left:70px;
+
+    width:calc(100% - 70px);
+
+    padding:15px;
+  }
+
+  .topbar{
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:flex-start;
+
+    gap:10px;
+
+    height:auto;
+
+    padding:20px;
+  }
+
+  .card{
+    padding:20px;
+  }
+
+  h1{
+    font-size:1.5rem;
+  }
+}
+
+/* =========================
+   RESPONSIVE EXTRA SMALL
+========================= */
+@media(max-width:480px){
+
+  .main,
+  .main-content{
+    padding:10px;
+  }
+
+  .card{
+    border-radius:18px;
+    padding:15px;
+  }
+
+  button{
+    width:100%;
+  }
+}
